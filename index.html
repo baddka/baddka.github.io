@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+
+<html data-palette="blue" data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Vinay Kumar, Senior Unity Developer. Gameplay systems, multiplayer, tools, cross-platform development and commercial game work." name="description"/>
+<meta content="#111821" name="theme-color"/>
+<title>Vinay Kumar — Senior Unity Developer</title>
+<script>
+(() => {
+  const root = document.documentElement;
+  const palettes = ['blue','teal','violet','copper','rose'];
+  let previous = null;
+  let mode = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  try {
+    previous = localStorage.getItem('vk-palette-last');
+    const saved = localStorage.getItem('vk-theme');
+    if (saved === 'light' || saved === 'dark') mode = saved;
+  } catch {}
+  const pool = palettes.filter(p => p !== previous);
+  root.dataset.palette = pool[Math.floor(Math.random() * pool.length)] || palettes[0];
+  root.dataset.theme = mode;
+  try { localStorage.setItem('vk-palette-last', root.dataset.palette); } catch {}
+})();
+</script>
+<style>
+*{box-sizing:border-box} html{scroll-behavior:smooth;scroll-padding-top:90px}
+html[data-palette=blue][data-theme=dark]{--bg:#0f1722;--bg-soft:#121d2b;--ink:#edf3fa;--muted:#9fb0c5;--line:#2a3a4f;--panel:#141f2d;--panel-soft:#192535;--accent:#84b6ff;--accent-soft:#cde0ff;--contrast:#13233b;--shadow:0 20px 45px rgba(0,0,0,.24);}
+html[data-palette=blue][data-theme=light]{--bg:#f5f8fc;--bg-soft:#eef4fb;--ink:#17293f;--muted:#53657d;--line:#cad7e5;--panel:#ffffff;--panel-soft:#edf3fb;--accent:#245eb1;--accent-soft:#dce9fb;--contrast:#ffffff;--shadow:0 18px 42px rgba(20,42,71,.08);}
+html[data-palette=teal][data-theme=dark]{--bg:#101b1c;--bg-soft:#132122;--ink:#eaf5f3;--muted:#a2bbb7;--line:#294244;--panel:#162526;--panel-soft:#1a2c2d;--accent:#75d6c6;--accent-soft:#d6f5ef;--contrast:#10302c;--shadow:0 20px 45px rgba(0,0,0,.24);}
+html[data-palette=teal][data-theme=light]{--bg:#f4f8f7;--bg-soft:#edf5f3;--ink:#163431;--muted:#4b6661;--line:#c7d9d5;--panel:#ffffff;--panel-soft:#eaf2f0;--accent:#0c7469;--accent-soft:#d4f0eb;--contrast:#ffffff;--shadow:0 18px 42px rgba(17,48,45,.09);}
+html[data-palette=violet][data-theme=dark]{--bg:#171521;--bg-soft:#1d1a29;--ink:#f1eef9;--muted:#b8b0ca;--line:#3d3650;--panel:#201c2d;--panel-soft:#262132;--accent:#c6afff;--accent-soft:#ece4ff;--contrast:#2d1f46;--shadow:0 20px 45px rgba(0,0,0,.24);}
+html[data-palette=violet][data-theme=light]{--bg:#f8f6fc;--bg-soft:#f2eef9;--ink:#302744;--muted:#645a77;--line:#d9cfe6;--panel:#ffffff;--panel-soft:#efe9f7;--accent:#6b46b2;--accent-soft:#e8dfff;--contrast:#ffffff;--shadow:0 18px 42px rgba(49,32,75,.09);}
+html[data-palette=copper][data-theme=dark]{--bg:#1c1715;--bg-soft:#221b18;--ink:#f4ede8;--muted:#c4b0a6;--line:#44362f;--panel:#241d1a;--panel-soft:#2c221d;--accent:#f0b08a;--accent-soft:#ffe8dc;--contrast:#40261b;--shadow:0 20px 45px rgba(0,0,0,.24);}
+html[data-palette=copper][data-theme=light]{--bg:#faf6f1;--bg-soft:#f5eee7;--ink:#3b2a21;--muted:#705b4d;--line:#e0cfbf;--panel:#ffffff;--panel-soft:#f4ebe2;--accent:#9b4a24;--accent-soft:#f8decd;--contrast:#ffffff;--shadow:0 18px 42px rgba(59,41,31,.08);}
+html[data-palette=rose][data-theme=dark]{--bg:#1d151b;--bg-soft:#241a22;--ink:#f8edf3;--muted:#c8aebe;--line:#473040;--panel:#261b24;--panel-soft:#2d1f29;--accent:#f0a8cc;--accent-soft:#ffe2f1;--contrast:#412035;--shadow:0 20px 45px rgba(0,0,0,.24);}
+html[data-palette=rose][data-theme=light]{--bg:#faf6f8;--bg-soft:#f4edf1;--ink:#402638;--muted:#755869;--line:#dfcbd7;--panel:#ffffff;--panel-soft:#f6ebf1;--accent:#a14176;--accent-soft:#f8d8ea;--contrast:#ffffff;--shadow:0 18px 42px rgba(67,37,58,.09);}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,Helvetica,sans-serif;line-height:1.65;transition:background .3s ease,color .3s ease} a{color:inherit;text-decoration:none} img{max-width:100%;display:block} button,input,select{font:inherit;color:inherit} button{cursor:pointer} button:focus-visible,a:focus-visible,[role=button]:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.shell{max-width:1320px;margin:0 auto;padding:0 5vw} .mono,.eyebrow,.index,.project-meta,.footer,.job time,.tiny{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:50}
+.nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 84%, transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav-inner{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:22px} .brand{display:flex;align-items:center;gap:12px;font-weight:700} .mark{width:36px;height:36px;border:1px solid var(--line);display:grid;place-items:center;color:var(--accent)} .brand small{display:block;color:var(--muted);font-size:9px} .nav-links{display:flex;align-items:center;gap:22px;flex-wrap:wrap;font-size:13px} .nav-links a{position:relative} .nav-links a.active::after{content:'';position:absolute;left:0;right:0;bottom:-9px;height:2px;background:var(--accent)}
+.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap} .select,.ghost{border:1px solid var(--line);background:transparent;border-radius:999px;padding:10px 14px} .select{padding-right:36px}
+.hero{display:grid;grid-template-columns:1.28fr .72fr;gap:5vw;align-items:center;padding:78px 0 60px;min-height:80svh} .eyebrow{display:flex;align-items:center;gap:10px;color:var(--accent)} .eyebrow::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--accent)} .hero h1{font-size:clamp(60px,9vw,126px);line-height:.88;letter-spacing:-.08em;margin:18px 0 24px} .hero h1 span{display:block;color:var(--muted);font-weight:450} .role{font-size:clamp(20px,2.35vw,29px);letter-spacing:-.03em;margin-bottom:12px} .intro{max-width:660px;color:var(--muted);font-size:16px} .hero-actions{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:30px} .primary{display:inline-flex;align-items:center;gap:18px;background:var(--accent);color:var(--contrast);border-radius:999px;padding:14px 22px;font-weight:700;border:none;box-shadow:var(--shadow)} .primary:hover{color:var(--contrast);transform:translateY(-1px)} .link-btn{display:inline-flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:4px 0}
+.portrait{position:relative;max-width:390px;justify-self:end;width:100%;background:var(--panel);border:1px solid var(--line);padding:14px;box-shadow:var(--shadow)} .portrait::before,.portrait::after{content:'';position:absolute;width:22px;height:22px;border-style:solid;border-color:var(--accent);pointer-events:none} .portrait::before{left:-1px;top:-1px;border-width:2px 0 0 2px} .portrait::after{right:-1px;bottom:-1px;border-width:0 2px 2px 0} .portrait img{aspect-ratio:4/5;object-fit:cover} .portrait-caption{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:10px;padding-top:12px}
+.ticker{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;color:var(--muted)} .ticker strong{color:var(--ink);font-weight:600}
+.section{padding:92px 0;border-bottom:1px solid var(--line)} .section-head{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-bottom:32px} .index{color:var(--accent)} .section-head h2{font-size:clamp(40px,5.8vw,76px);line-height:.92;letter-spacing:-.06em;margin:0} .section-head p{max-width:880px;color:var(--muted);font-size:15px}
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:28px} .project-card{display:grid;grid-template-columns:1.18fr .82fr;gap:24px;padding:18px;border:1px solid var(--line);background:linear-gradient(180deg,var(--panel),var(--panel-soft));border-radius:28px;box-shadow:var(--shadow);transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease;cursor:pointer} .project-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 42%, var(--line))} .project-card-featured{grid-column:1/-1;grid-template-columns:1.4fr .92fr} .project-media{position:relative;overflow:hidden;border-radius:22px;aspect-ratio:1.92/1;border:1px solid var(--line);background:var(--bg-soft);transform:perspective(950px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .22s ease} .project-media img{width:100%;height:100%;object-fit:cover;transition:transform .55s ease} .project-card:hover .project-media img{transform:scale(1.05)} .frame-badge,.tag-badge{position:absolute;z-index:2;background:rgba(12,16,22,.78);color:#f6f8fb;border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(10px);padding:8px 11px;border-radius:999px;font-size:10px;letter-spacing:.08em;text-transform:uppercase} .frame-badge{top:14px;left:14px} .tag-badge{bottom:14px;right:14px} .project-copy{display:flex;flex-direction:column;justify-content:center} .project-meta{color:var(--muted);margin-bottom:10px} .project-meta span{opacity:.5;padding:0 6px} .project-copy h3{font-size:clamp(28px,3vw,48px);line-height:.95;letter-spacing:-.05em;margin:0 0 12px} .project-copy p{margin:0;color:var(--muted);font-size:15px} .project-open-hint{display:inline-flex;align-items:center;gap:10px;margin-top:18px;color:var(--accent);font-weight:700}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:24px} .small-card{display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,var(--panel),var(--panel-soft));box-shadow:var(--shadow);transition:transform .2s ease,border-color .2s ease} .small-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 42%, var(--line))} .small-card img{width:112px;height:112px;object-fit:cover;border-radius:16px;border:1px solid var(--line)} .small-card-copy h4{margin:0 0 6px;font-size:18px;line-height:1.15;letter-spacing:-.03em} .small-card-copy p{margin:0;color:var(--muted);font-size:13px}
+.archive-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px} .archive-card{grid-template-columns:1fr} .archive-card img{width:100%;height:auto;aspect-ratio:1/1} .archive-card .small-card-copy{padding-top:4px}
+.about-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:34px;align-items:start} .about-copy p{margin:0 0 14px;color:var(--muted)} .skills{display:grid;grid-template-columns:1fr 1fr;gap:0 18px} .skill{border-top:1px solid var(--line);padding:14px 0} .skill h3{margin:0 0 6px;font-size:18px;letter-spacing:-.02em} .skill p{margin:0;color:var(--muted);font-size:14px}
+.jobs{display:grid;gap:0} .job{display:grid;grid-template-columns:180px 1fr;gap:22px;padding:22px 0;border-top:1px solid var(--line)} .job time{color:var(--muted)} .job h3{margin:0 0 5px;font-size:28px;letter-spacing:-.04em} .job-role{color:var(--accent);font-size:13px;margin-bottom:7px} .job p{margin:0;color:var(--muted);font-size:14px}
+.contact h2{font-size:clamp(50px,7vw,104px);line-height:.92;letter-spacing:-.07em;margin:0 0 18px} .contact p{max-width:660px;color:var(--muted)} .contact-actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:26px;align-items:center}
+.footer{display:flex;justify-content:space-between;gap:20px;padding:24px 0;color:var(--muted);font-size:12px}
+.dialog{width:min(1080px,calc(100% - 24px));max-height:92dvh;border:none;padding:0;background:transparent} .dialog::backdrop{background:rgba(5,8,14,.56);backdrop-filter:blur(8px)} .dialog-card{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:30px;overflow:auto;max-height:92dvh;box-shadow:var(--shadow)} .dialog-close{position:absolute;right:18px;top:18px;z-index:5;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 82%, transparent);backdrop-filter:blur(10px);border-radius:999px;padding:11px 15px} .modal-top{display:grid;grid-template-columns:1.04fr .96fr;gap:0;min-height:340px} .modal-art{border-right:1px solid var(--line);background:var(--panel-soft)} .modal-art img{width:100%;height:100%;object-fit:cover} .modal-head{padding:34px 34px 26px;display:flex;flex-direction:column;justify-content:center} .modal-head h2{font-size:clamp(40px,5vw,64px);line-height:.94;letter-spacing:-.06em;margin:4px 0 14px} .modal-head p{color:var(--muted);margin:0 0 18px} .pill-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px} .pill{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel-soft);font-weight:700;font-size:14px;transition:transform .2s ease,border-color .2s ease} .pill:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 45%, var(--line))} .pill-icon{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-size:11px;font-weight:800;letter-spacing:0}
+.modal-body{padding:0 34px 34px} .modal-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;padding-top:26px;border-top:1px solid var(--line)} .modal-section h3{margin:0 0 14px;font-size:28px;letter-spacing:-.04em} .modal-section p{margin:0;color:var(--muted)} .contrib-list{margin:0;padding-left:20px;color:var(--muted)} .contrib-list li{margin-bottom:8px} .media-frame{overflow:hidden;border-radius:22px;border:1px solid var(--line);background:#000;box-shadow:var(--shadow)} .media-frame iframe,.media-frame video{display:block;width:100%;height:420px;border:0;background:#000} .media-note{margin-top:10px;color:var(--muted);font-size:13px}
+.motion .reveal{opacity:0;transform:translateY(28px);transition:opacity .65s ease, transform .65s ease;transition-delay:var(--delay,0ms)} .motion .reveal.seen{opacity:1;transform:none} .hero-copy > *{animation:heroUp .55s ease both} .hero-copy > *:nth-child(1){animation-delay:.05s} .hero-copy > *:nth-child(2){animation-delay:.12s} .hero-copy > *:nth-child(3){animation-delay:.2s} .hero-copy > *:nth-child(4){animation-delay:.28s} .hero-copy > *:nth-child(5){animation-delay:.36s} .hero-copy > *:nth-child(6){animation-delay:.44s} .portrait{animation:heroUp .65s ease .15s both} .dialog[open] .dialog-card{animation:dialogIn .35s ease}
+@keyframes heroUp{from{opacity:.35;transform:translateY(10px)}to{opacity:1;transform:none}} @keyframes dialogIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@media (max-width:1100px){.hero,.about-grid,.modal-top,.modal-grid{grid-template-columns:1fr} .portrait{justify-self:start} .project-card,.project-card-featured{grid-template-columns:1fr} .archive-grid{grid-template-columns:repeat(2,1fr)} .modal-art{border-right:none;border-bottom:1px solid var(--line)}}
+@media (max-width:800px){.nav-inner{min-height:72px;align-items:flex-start;padding:14px 0} .nav-links{gap:14px} .hero{padding-top:44px} .projects,.grid-2,.skills{grid-template-columns:1fr} .archive-grid{grid-template-columns:1fr} .small-card{grid-template-columns:96px 1fr} .small-card img{width:96px;height:96px} .job{grid-template-columns:1fr} .modal-head,.modal-body{padding-left:20px;padding-right:20px} .media-frame iframe,.media-frame video{height:270px} .dialog-close{top:12px;right:12px} .footer{flex-direction:column}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* V8: content-first, fluid breakpoints and compact detail overlay. */
+html{scroll-padding-top:92px;color-scheme:dark}html[data-theme=light]{color-scheme:light}body{overflow-wrap:break-word}body.modal-open{overflow:hidden}main,.shell,.hero-copy,.project-copy,.small-card-copy,.modal-head,.modal-section{min-width:0}.shell{width:min(100%,1280px);padding-inline:clamp(16px,4vw,60px)}.nav-inner{min-height:68px;gap:14px;flex-wrap:wrap;padding-block:10px}.brand{white-space:nowrap}.nav-links{gap:clamp(10px,1.5vw,22px)}.controls{gap:6px}.select,.ghost{padding:7px 10px;font-size:12px}.select{max-width:120px}.hero{min-height:0;grid-template-columns:minmax(0,1fr) minmax(200px,300px);gap:clamp(24px,5vw,72px);padding-block:clamp(34px,5vw,70px)}.hero h1{font-size:clamp(48px,6.8vw,96px);line-height:.97;margin:15px 0 18px;letter-spacing:-.065em}.hero h1 span{display:inline;font-weight:500;margin-left:.15em}.hero .intro{font-size:clamp(14px,1.3vw,16px)}.hero .role{margin-bottom:8px}.hero-actions{gap:12px;margin-top:20px}.primary{padding:10px 16px}.portrait{margin:0;width:100%;max-width:300px;padding:10px;justify-self:end}.portrait img{width:100%;aspect-ratio:4/4.6;object-fit:cover;object-position:50% 23%}.portrait-caption{font-size:9px;flex-wrap:wrap}.ticker{padding-block:10px;gap:8px 22px}.section{padding-block:clamp(38px,5.4vw,70px)}.section-head{gap:9px;margin-bottom:25px}.section-head h2{font-size:clamp(34px,4.6vw,62px)}.section-head p{margin:0;font-size:14px;max-width:100%}.projects{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.project-card{grid-template-columns:minmax(0,1fr);gap:14px;padding:12px;border-radius:16px;box-shadow:none;background:var(--panel)}.project-card-featured{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:22px}.project-media{aspect-ratio:460/215;border-radius:10px}.project-media img{position:absolute;inset:0;object-fit:cover}.art-placeholder{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:18px;font-size:clamp(16px,2vw,26px);font-weight:700;color:var(--muted);background:var(--panel-soft)}.project-media img[hidden]{display:none}.project-copy{padding:4px 4px 6px}.project-copy h3{font-size:clamp(22px,2.6vw,36px);line-height:1.1}.project-copy p{font-size:14px}.project-open-hint{font-size:13px;margin-top:11px}.frame-badge,.tag-badge{padding:5px 8px;font-size:9px}.tag-badge{max-width:85%;white-space:normal}.grid-2,.archive-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:10px}.small-card,.archive-card{grid-template-columns:52px minmax(0,1fr);gap:11px;min-height:78px;padding:10px;border-radius:11px;box-shadow:none;background:var(--panel);align-items:center}.small-card img,.archive-card img{width:52px;height:52px;aspect-ratio:1;object-fit:cover;border-radius:8px}.small-card-copy,.archive-card .small-card-copy{padding:0}.small-card-copy h4{font-size:13px;line-height:1.35;margin:0 0 3px;letter-spacing:0}.small-card-copy p{font-size:11px}.about-grid{gap:26px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.job{grid-template-columns:150px minmax(0,1fr);padding:16px 0}.job h3{font-size:23px}.dialog{width:min(760px,calc(100% - 28px));max-height:86dvh;margin:auto;overflow:visible;color:var(--ink)}.dialog-card{max-height:86dvh;overflow-y:auto;overflow-x:hidden;border-radius:18px;overscroll-behavior:contain}.dialog-close{position:sticky;top:10px;float:right;margin:10px 10px -50px 0;z-index:9;background:#101722e8;color:#fff;border:1px solid #ffffff50;border-radius:9px;padding:7px 12px;font-size:13px}.modal-top{display:block;min-height:0;position:relative;isolation:isolate;overflow:hidden;background:#172231;color:#fff}.modal-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2;opacity:.72}.modal-top::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,rgba(8,13,20,.94) 0%,rgba(8,13,20,.84) 52%,rgba(8,13,20,.70) 100%);z-index:-1}.modal-head{padding:30px 24px 22px;display:block}.modal-head .project-meta{color:#d4deeb;padding-right:72px;font-size:10px}.modal-head h2{font-size:clamp(27px,4.2vw,42px);margin:8px 0 13px;line-height:1.1;padding-right:60px}.modal-head p{color:#e7eaf0;font-size:14px;line-height:1.55;margin:12px 0 0!important}.pill-row{gap:8px}.pill{color:#fff;background:#ffffff18;border-color:#ffffff46;padding:7px 11px;gap:7px;font-size:12px;min-height:39px;border-radius:8px}.pill-icon{width:22px;height:22px;background:none;color:#fff;border-radius:0}.modal-body{padding:20px 24px 25px}.modal-grid{display:block;border:0;padding:0}.modal-section+.modal-section{margin-top:19px;padding-top:18px;border-top:1px solid var(--line)}.modal-section h3{font-size:21px;margin:0 0 10px}.contrib-list{font-size:14px;line-height:1.5}.contrib-list li{margin:0 0 6px}.media-frame{border-radius:10px;max-width:550px;aspect-ratio:16/9;box-shadow:none}.media-frame iframe,.media-frame video{width:100%;height:100%;aspect-ratio:16/9}.media-note{font-size:12px;margin-top:8px}.hero-copy>*{opacity:1}.portrait{opacity:1}.motion .reveal:focus-within{opacity:1;transform:none}
+@media(max-width:1000px){.nav-inner{justify-content:space-between}.nav-links{order:3;flex-basis:100%;justify-content:flex-start;gap:18px}.nav-links a.active::after{bottom:-5px}.hero{grid-template-columns:minmax(0,1fr) minmax(160px,240px)}.portrait{max-width:240px}.section{scroll-margin-top:20px}html{scroll-padding-top:120px}}
+@media(max-width:680px){.nav{position:relative}.nav-inner{padding-block:12px;gap:10px}.nav-links{font-size:12px;gap:12px 16px}.brand{font-size:14px}.mark{width:30px;height:30px}.controls{flex-wrap:wrap}.select,.ghost{font-size:11px;padding:6px 8px}.hero{grid-template-columns:minmax(0,1fr);padding-block:28px 26px;gap:20px}.hero h1{font-size:clamp(42px,10vw,66px)}.hero .role{font-size:21px}.hero-actions{gap:10px}.hero-actions a{font-size:13px}.portrait{justify-self:start;max-width:170px}.portrait-caption{display:none}.ticker{font-size:9px}.projects{grid-template-columns:minmax(0,1fr)}.project-card-featured{grid-template-columns:minmax(0,1fr);gap:12px}.grid-2,.archive-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.small-card,.archive-card{grid-template-columns:38px minmax(0,1fr);gap:7px;padding:8px;min-height:68px}.small-card img,.archive-card img{width:38px;height:38px}.small-card-copy h4{font-size:11.5px}.small-card-copy p{font-size:10px}.about-grid,.skills{grid-template-columns:1fr}.job{grid-template-columns:1fr;gap:4px}.dialog{width:calc(100% - 16px);max-height:88dvh}.dialog-card{max-height:88dvh;border-radius:12px}.modal-head{padding:27px 15px 16px}.modal-body{padding:17px 15px 20px}.modal-head h2{padding-right:35px}.dialog-close{margin-right:7px}.pill{font-size:11px;padding:6px 8px}.footer{font-size:10px}html{scroll-padding-top:15px}}
+@media(max-width:365px){.grid-2,.archive-grid{grid-template-columns:1fr}.controls{width:100%}.hero h1{font-size:42px}.small-card,.archive-card{grid-template-columns:46px minmax(0,1fr)}}
+.small-card,.archive-card{min-height:84px;height:84px}.hero h1 span{margin-left:0}.modal-bg[hidden]{display:none}.dialog{width:min(700px,calc(100% - 28px));max-height:82dvh}.dialog-card{max-height:82dvh}.modal-top::after{background:linear-gradient(110deg,rgba(8,13,20,.88),rgba(8,13,20,.69))}@media(max-width:680px){.small-card,.archive-card{height:96px;min-height:96px}.dialog{width:calc(100% - 16px);max-height:86dvh}.dialog-card{max-height:86dvh}}@media(max-width:365px){.small-card,.archive-card{height:76px;min-height:76px}}
+@media(prefers-reduced-motion:reduce){.hero-copy>*,.portrait,.motion .reveal{opacity:1!important;transform:none!important}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* V9: a compact, content-complete project card. */
+.dialog{width:min(850px,calc(100% - 28px));max-width:none;max-height:calc(100dvh - 24px);padding:0;margin:auto;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;border-radius:16px}
+.dialog-card{position:relative;max-height:none;overflow:hidden;border-radius:16px;box-shadow:var(--shadow)}
+.dialog-close{position:absolute;float:none;top:11px;right:11px;margin:0;padding:7px 10px;line-height:1.1;min-height:32px;z-index:10}
+.modal-head{padding:22px 24px 18px}.modal-head .project-meta{font-size:10px;line-height:1.3;margin-bottom:5px}.modal-head h2{font-size:clamp(25px,3.5vw,38px);line-height:1.08;margin:5px 0 10px;padding-right:80px}.modal-head p{font-size:14px;line-height:1.42;margin:11px 0 0!important;max-width:680px}.pill-row{gap:6px}.pill{min-height:34px;padding:5px 9px;font-size:12px;line-height:1.2;gap:6px}.pill-icon{width:20px;height:20px}.modal-body{padding:18px 24px 20px}.modal-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:start}.modal-section+.modal-section{margin:0;padding:0;border:0}.modal-section h3{font-size:19px;line-height:1.2;margin:0 0 9px}.contrib-list{padding-left:17px;font-size:13px;line-height:1.4}.contrib-list li{margin:0 0 5px}.contrib-list li:last-child{margin-bottom:0}.media-frame{width:100%;max-width:none;aspect-ratio:16/9;overflow:hidden}.media-frame video,.media-frame iframe{width:100%;height:100%;aspect-ratio:16/9}.media-note{font-size:11px;line-height:1.35;margin-top:6px}.dialog[open] .dialog-card{animation:dialogIn .3s ease}
+@media(max-width:650px){.dialog{width:calc(100% - 18px);max-height:calc(100dvh - 18px)}.dialog-card{border-radius:13px}.modal-head{padding:17px 14px 12px}.modal-head h2{font-size:26px;padding-right:64px;margin:4px 0 8px}.modal-head p{font-size:13px;line-height:1.38;margin-top:8px!important}.modal-body{padding:13px 14px 15px}.modal-grid{grid-template-columns:1fr;gap:12px}.modal-section h3{font-size:16px;margin-bottom:7px}.contrib-list{font-size:12px;line-height:1.35}.contrib-list li{margin-bottom:3px}.pill{font-size:11px;padding:4px 7px;min-height:30px}.pill-icon{width:17px;height:17px}.dialog-close{font-size:11px;padding:6px 8px;top:8px;right:8px;min-height:28px}.media-frame{max-width:420px;margin-inline:auto}.media-note{font-size:10px}.modal-head .project-meta{padding-right:55px}}
+@media(max-height:650px) and (min-width:651px){.modal-head{padding:16px 20px 12px}.modal-head h2{font-size:30px;margin:4px 0 7px}.modal-head p{font-size:13px;margin-top:8px!important}.modal-body{padding:12px 20px 14px}.modal-grid{gap:18px}.modal-section h3{font-size:17px}.contrib-list{font-size:12px}.media-frame{max-width:340px}}
+@media(max-width:390px) and (max-height:720px){.modal-head{padding:14px 12px 10px}.modal-head h2{font-size:23px}.modal-head p{font-size:12px}.modal-body{padding:11px 12px 12px}.modal-grid{gap:10px}.media-frame{max-width:290px}.contrib-list{font-size:12px}}
+
+</style>
+</head>
+<body>
+<div class="progress"></div>
+<nav class="nav">
+<div class="shell nav-inner">
+<a aria-label="Go to top" class="brand" href="#top">
+<span class="mark">VK</span>
+<span>Vinay Kumar<small>Senior Unity Developer</small></span>
+</a>
+<div class="nav-links">
+<a href="#work">Work</a>
+<a href="#more-work">More Work</a>
+<a href="#about">About</a>
+<a href="#experience">Experience</a>
+<a href="#contact">Contact</a>
+</div>
+<div class="controls">
+<select aria-label="Select accent theme" class="select" id="palette">
+<option value="blue">Blue</option>
+<option value="teal">Teal</option>
+<option value="violet">Violet</option>
+<option value="copper">Copper</option>
+<option value="rose">Rose</option>
+</select>
+<button class="ghost" id="shuffle" type="button">Shuffle</button>
+<button class="ghost" id="theme" type="button">Theme</button>
+</div>
+</div>
+</nav>
+<main id="top">
+<section class="shell hero">
+<div class="hero-copy">
+<div class="eyebrow">Available for full-time and freelance work</div>
+<h1>Vinay <span>Kumar.</span></h1>
+<div class="role">Senior Unity Developer</div>
+<p class="intro">I build gameplay systems, multiplayer features, cross-platform releases and custom Unity tools. Over the last 9+ years, I've worked across commercial PC, Nintendo Switch, VR, mobile and educational game projects.</p>
+<div class="hero-actions">
+<a class="primary" href="#work">Explore selected work <span aria-hidden="true">↓</span></a>
+<a class="link-btn" href="mailto:vinay.inbox01@gmail.com">vinay.inbox01@gmail.com</a>
+<a class="link-btn" href="https://www.linkedin.com/in/baddka/" rel="noopener noreferrer" target="_blank">LinkedIn ↗</a>
+<a class="link-btn" href="https://github.com/baddka" rel="noopener noreferrer" target="_blank">GitHub ↗</a>
+</div>
+</div>
+<figure class="portrait">
+<img alt="Portrait of Vinay Kumar" src="assets/portrait.jpg"/>
+<!-- <figcaption class="portrait-caption"><span>Gameplay systems · networking · tools</span><span class="tiny">Unity / C#</span></figcaption> -->
+</figure>
+</section>
+<div class="shell ticker">
+<span>Experience <strong>9+ years</strong></span>
+<span>Projects <strong>27 projects</strong></span>
+<span>Platforms <strong>PC · Switch · VR · Mobile</strong></span>
+<span>Focus <strong>Gameplay · Multiplayer · Tools</strong></span>
+</div>
+<section class="shell section" id="work">
+<header class="section-head reveal">
+<span class="index">01 / Portfolio</span>
+<h2>Selected work.</h2>
+<p>Commercial games I’ve contributed to — explore each project’s gameplay and my technical contributions.</p>
+</header>
+<div class="projects">
+<article aria-label="Open Scars of Honor details" class="project-card project-card-featured reveal open-project" data-project="scars" role="button" tabindex="0">
+<div class="project-media" data-tilt=""><span class="art-placeholder">Scars of Honor</span>
+<img alt="Official artwork for Scars of Honor" decoding="async" loading="eager" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src='https://cdn.cloudflare.steamstatic.com/steam/apps/4253010/header.jpg'}else{this.hidden=true;this.parentElement.classList.add('art-unavailable')}" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4253010/2c606816edb55983ecc15bae35a721a88a22a489/header.jpg?t=1786082993"/>
+<span class="frame-badge">01 / 05</span>
+<span class="tag-badge">Gameplay / Capture Workflows</span>
+</div>
+<div class="project-copy">
+<div class="project-meta">Beast Burst Entertainment <span>·</span> PC</div>
+<h3>Scars of Honor</h3>
+<p>At Beast Burst Entertainment, I worked on gameplay-side integration, custom Unity tooling and capture workflows used for polished promotional content.</p>
+<div class="project-open-hint">Development notes <span aria-hidden="true">↗</span></div>
+</div>
+</article>
+<article aria-label="Open Kart Life details" class="project-card reveal open-project" data-project="kart-life" role="button" tabindex="0">
+<div class="project-media" data-tilt=""><span class="art-placeholder">Kart Life</span>
+<img alt="Official artwork for Kart Life" decoding="async" loading="eager" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src='https://cdn.cloudflare.steamstatic.com/steam/apps/2492910/header.jpg'}else{this.hidden=true;this.parentElement.classList.add('art-unavailable')}" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2492910/header.jpg?t=1705926037"/>
+<span class="frame-badge">02 / 05</span>
+<span class="tag-badge">Gameplay / Networking</span>
+</div>
+<div class="project-copy">
+<div class="project-meta">Genie Gaming <span>·</span> PC / Nintendo Switch</div>
+<h3>Kart Life</h3>
+<p>Kart Life was one of my major projects at Genie Gaming. I worked on multiplayer features, controller support, the Nintendo Switch version and gameplay progression across platforms.</p>
+<div class="project-open-hint">Development notes <span aria-hidden="true">↗</span></div>
+</div>
+</article>
+<article aria-label="Open VR Kart 360 details" class="project-card reveal open-project" data-project="vr-kart-360" role="button" tabindex="0">
+<div class="project-media" data-tilt=""><span class="art-placeholder">VR Kart 360</span>
+<img alt="Official artwork for VR Kart 360" decoding="async" loading="eager" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src='https://cdn.cloudflare.steamstatic.com/steam/apps/3034870/header.jpg'}else{this.hidden=true;this.parentElement.classList.add('art-unavailable')}" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3034870/header.jpg?t=1721800866"/>
+<span class="frame-badge">03 / 05</span>
+<span class="tag-badge">VR / OpenXR</span>
+</div>
+<div class="project-copy">
+<div class="project-meta">Genie Gaming <span>·</span> SteamVR / Meta Quest</div>
+<h3>VR Kart 360</h3>
+<p>I worked on adapting the kart racing experience for VR, including first-person camera work and the transition towards OpenXR.</p>
+<div class="project-open-hint">Development notes <span aria-hidden="true">↗</span></div>
+</div>
+</article>
+<article aria-label="Open Pirates Ludo: Kanhoji’s Island details" class="project-card reveal open-project" data-project="pirates-ludo" role="button" tabindex="0">
+<div class="project-media" data-tilt=""><span class="art-placeholder">Pirates Ludo: Kanhoji’s Island</span>
+<img alt="Official artwork for Pirates Ludo: Kanhoji’s Island" decoding="async" loading="eager" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src='https://cdn.cloudflare.steamstatic.com/steam/apps/2761640/header.jpg'}else{this.hidden=true;this.parentElement.classList.add('art-unavailable')}" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2761640/header.jpg?t=1742623903"/>
+<span class="frame-badge">04 / 05</span>
+<span class="tag-badge">3D Board Game / Multiplayer</span>
+</div>
+<div class="project-copy">
+<div class="project-meta">Genie Gaming <span>·</span> PC</div>
+<h3>Pirates Ludo: Kanhoji’s Island</h3>
+<p>I contributed to the Unity development of this pirate-themed 3D multiplayer board game at Genie Gaming.</p>
+<div class="project-open-hint">Development notes <span aria-hidden="true">↗</span></div>
+</div>
+</article>
+<article aria-label="Open Delivery Hero’s details" class="project-card reveal open-project" data-project="delivery-heros" role="button" tabindex="0">
+<div class="project-media" data-tilt=""><span class="art-placeholder">Delivery Hero’s</span>
+<img alt="Official artwork for Delivery Hero’s" decoding="async" loading="eager" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src='https://cdn.cloudflare.steamstatic.com/steam/apps/3862870/header.jpg'}else{this.hidden=true;this.parentElement.classList.add('art-unavailable')}" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3862870/346ba1ca1575163be509f7c292ea280718be1913/header.jpg?t=1778319008"/>
+<span class="frame-badge">05 / 05</span>
+<span class="tag-badge">Simulation / Multiplayer R&amp;D</span>
+</div>
+<div class="project-copy">
+<div class="project-meta">Genie Gaming <span>·</span> PC</div>
+<h3>Delivery Hero’s</h3>
+<p>I worked on this open-world food delivery game at Genie Gaming and also explored Photon Fusion as part of multiplayer research.</p>
+<div class="project-open-hint">Development notes <span aria-hidden="true">↗</span></div>
+</div>
+</article>
+</div>
+</section>
+<section class="shell section" id="more-work">
+<header class="section-head reveal">
+<span class="index">02 / More Work</span>
+<h2>More shipped work.</h2>
+
+</header>
+<div class="reveal" style="margin-bottom:18px"><h3 style="font-size:30px;letter-spacing:-.04em;margin:0 0 8px">Educational games and apps</h3></div>
+<div class="grid-2">
+<a aria-label="Open ABC Song Rhymes Learning Games on Google Play" class="small-card reveal" href="https://play.google.com/store/apps/details?id=kidzooly.rhymes" rel="noopener noreferrer" target="_blank">
+<img alt="" loading="lazy" onerror="this.onerror=null;this.src='assets/play-fallback.svg';this.title='Official app icon unavailable — open Google Play'" src="https://play-lh.googleusercontent.com/LOB3pYyZfENqVOk_1og1AiLwYmYXIBoNiQ0mZqfScsSF6wpEIbRULfmTUKzyQTqct1IQ8qelFmDm9GJOgOJ227A=w240-h480"/>
+<div class="small-card-copy">
+<h4>ABC Song Rhymes Learning Games</h4>
+<p>Google Play ↗</p>
+</div>
+</a>
+<a aria-label="Open Kidzooly - Kids Rhymes &amp; Games on Google Play" class="small-card reveal" href="https://play.google.com/store/apps/details?id=com.kidzooly.kids_nursery_rhymes_stories_learning" rel="noopener noreferrer" target="_blank">
+<img alt="" loading="lazy" onerror="this.onerror=null;this.src='assets/play-fallback.svg';this.title='Official app icon unavailable — open Google Play'" src="https://play-lh.googleusercontent.com/whW2O4JPeQv3aMBPV-G0PCkA9inHtEvxRoFNg0ZpourxeItHJHpe6XDnv9G3THamjIfw1ZIYE8706s4fSBeGAA=w240-h480"/>
+<div class="small-card-copy">
+<h4>Kidzooly - Kids Rhymes &amp; Games</h4>
+<p>Google Play ↗</p>
+</div>
+</a>
+<a aria-label="Open ABC Preschool Kids Tracing on Google Play" class="small-card reveal" href="https://play.google.com/store/apps/details?id=kidzooly.abc_kids_learning_tracing" rel="noopener noreferrer" target="_blank">
+<img alt="" loading="lazy" onerror="this.onerror=null;this.src='assets/play-fallback.svg';this.title='Official app icon unavailable — open Google Play'" src="https://play-lh.googleusercontent.com/Y_FF2d_e9PkdagNNVRH_WINp7TG-aHpT3K6irWmJFNI6jrsglfXtt00jT2-yoBbrK-3Ou_bwhJC4n0MZ5zWFwg=w240-h480"/>
+<div class="small-card-copy">
+<h4>ABC Preschool Kids Tracing</h4>
+<p>Google Play ↗</p>
+</div>
+</a>
+<a aria-label="Open Nursery Rhymes Offline Videos on Google Play" class="small-card reveal" href="https://play.google.com/store/apps/details?id=kidzooly.fivelittle" rel="noopener noreferrer" target="_blank">
+<img alt="" loading="lazy" onerror="this.onerror=null;this.src='assets/play-fallback.svg';this.title='Official app icon unavailable — open Google Play'" src="https://play-lh.googleusercontent.com/OOyTNGikcOSa8UxvoDTPTzWXWeIlMoseM11NjN7ZJ8lYoSwfpuIcnte7Ua03qEATflwAs3oMTRLWXAfRwscW=w240-h480"/>
+<div class="small-card-copy">
+<h4>Nursery Rhymes Offline Videos</h4>
+<p>Google Play ↗</p>
+</div>
+</a>
+<a aria-label="Open Kids Nursery Rhymes &amp; Stories on Google Play" class="small-card reveal" href="https://play.google.com/store/apps/details?id=com.vgminds.traditionalrhymes" rel="noopener noreferrer" target="_blank">
+<img alt="" loading="lazy" onerror="this.onerror=null;this.src='assets/play-fallback.svg';this.title='Official app icon unavailable — open Google Play'" src="https://play-lh.googleusercontent.com/MDzMJlXXOihaKRIVZedOAusJhefZjCzjzib2iq8LG-I4r7uftDJTdrXY97IStydTTFmgLsKe55CIvW5u7npO2A=w240-h480"/>
+<div class="small-card-copy">
+<h4>Kids Nursery Rhymes &amp; Stories</h4>
+<p>Google Play ↗</p>
+</div>
+</a>
+<a aria-label="Open TabbyToo - Kids Learning Games on Google Play" class="small-card reveal" href="https://play.google.com/store/apps/details?id=com.kidzooly.tinytoo" rel="noopener noreferrer" target="_blank">
+<img alt="" loading="lazy" onerror="this.onerror=null;this.src='assets/play-fallback.svg';this.title='Official app icon unavailable — open Google Play'" src="https://play-lh.googleusercontent.com/Fd3uzbTPSlL6nNWKHvYt5jYuuDZCvYuPtaSFu_MyQVDZyz-nvz1p4zRQ9FfgdjHMyV7O3Eed-gUdyDx4KYZb9w=w240-h480"/>
+<div class="small-card-copy">
+<h4>TabbyToo - Kids Learning Games</h4>
+<p>Google Play ↗</p>
+</div>
+</a>
+<a aria-label="Open ABC Kids Songs &amp; Games on Google Play" class="small-card reveal" href="https://play.google.com/store/apps/details?id=com.kidzooly.abckids" rel="noopener noreferrer" target="_blank">
+<img alt="" loading="lazy" onerror="this.onerror=null;this.src='assets/play-fallback.svg';this.title='Official app icon unavailable — open Google Play'" src="https://play-lh.googleusercontent.com/Zxe58MvT4yVcoBmoCCCXp7rpCwuyLJAofsRm3VLG-KeB68l-hiNTvQWm81f3HnbWJraafwgFaXXJf29iYvlyzQ=w240-h480"/>
+<div class="small-card-copy">
+<h4>ABC Kids Songs &amp; Games</h4>
+<p>Google Play ↗</p>
+</div>
+</a>
+<a aria-label="Open Kids Preschool Learning Songs on Google Play" class="small-card reveal" href="https://play.google.com/store/apps/details?id=abc.kids.preschool.learning.phonics.songs.videos" rel="noopener noreferrer" target="_blank">
+<img alt="" loading="lazy" onerror="this.onerror=null;this.src='assets/play-fallback.svg';this.title='Official app icon unavailable — open Google Play'" src="https://play-lh.googleusercontent.com/BwY8jv0MmwE49EhktF3CfNuBJgHq53Ayuwc0TDCwRymgCr_RXBy7ffhEHkfpsKiLCpovcO7d9vaDpLVJUpknaw=w240-h480"/>
+<div class="small-card-copy">
+<h4>Kids Preschool Learning Songs</h4>
+<p>Google Play ↗</p>
+</div>
+</a>
+</div>
+<div class="reveal" style="margin:42px 0 18px"><h3 style="font-size:30px;letter-spacing:-.04em;margin:0 0 8px">Mobile game archive</h3></div>
+<div class="archive-grid">
+<article class="small-card reveal archive-card">
+<img alt="" loading="lazy" src="assets/mobile-1.svg" title="Illustrative genre artwork"/>
+<div class="small-card-copy">
+<h4>Aqua Puzzle: Water Sort Puzzle Game</h4>
+<p>Mobile game</p>
+</div>
+</article>
+<article class="small-card reveal archive-card">
+<img alt="" loading="lazy" src="assets/mobile-2.svg" title="Illustrative genre artwork"/>
+<div class="small-card-copy">
+<h4>Single Swipe: Line Drawing Puzzle Game</h4>
+<p>Mobile game</p>
+</div>
+</article>
+<article class="small-card reveal archive-card">
+<img alt="" loading="lazy" src="assets/mobile-3.svg" title="Illustrative genre artwork"/>
+<div class="small-card-copy">
+<h4>Ride Master: Car Building Game</h4>
+<p>Mobile game</p>
+</div>
+</article>
+<article class="small-card reveal archive-card">
+<img alt="" loading="lazy" src="assets/mobile-4.svg" title="Illustrative genre artwork"/>
+<div class="small-card-copy">
+<h4>StoneAge Chef: The Crazy Restaurant &amp; Cooking Game</h4>
+<p>Mobile game</p>
+</div>
+</article>
+<article class="small-card reveal archive-card">
+<img alt="" loading="lazy" src="assets/mobile-5.svg" title="Illustrative genre artwork"/>
+<div class="small-card-copy">
+<h4>Oily: Water Sort Puzzle</h4>
+<p>Mobile game</p>
+</div>
+</article>
+<article class="small-card reveal archive-card">
+<img alt="" loading="lazy" src="assets/mobile-6.svg" title="Illustrative genre artwork"/>
+<div class="small-card-copy">
+<h4>Helix Stack Drop</h4>
+<p>Mobile game</p>
+</div>
+</article>
+<article class="small-card reveal archive-card">
+<img alt="" loading="lazy" src="assets/mobile-7.svg" title="Illustrative genre artwork"/>
+<div class="small-card-copy">
+<h4>No Limit Race To Sun</h4>
+<p>Mobile game</p>
+</div>
+</article>
+<article class="small-card reveal archive-card">
+<img alt="" loading="lazy" src="assets/mobile-8.svg" title="Illustrative genre artwork"/>
+<div class="small-card-copy">
+<h4>Stick Brave Fight</h4>
+<p>Mobile game</p>
+</div>
+</article>
+<article class="small-card reveal archive-card">
+<img alt="" loading="lazy" src="assets/mobile-9.svg" title="Illustrative genre artwork"/>
+<div class="small-card-copy">
+<h4>Pilot Plane Flight Simulator 3D</h4>
+<p>Mobile game</p>
+</div>
+</article>
+<article class="small-card reveal archive-card">
+<img alt="" loading="lazy" src="assets/mobile-10.svg" title="Illustrative genre artwork"/>
+<div class="small-card-copy">
+<h4>Bottle Hunting Shoot 3D</h4>
+<p>Mobile game</p>
+</div>
+</article>
+<article class="small-card reveal archive-card">
+<img alt="" loading="lazy" src="assets/mobile-11.svg" title="Illustrative genre artwork"/>
+<div class="small-card-copy">
+<h4>Word Champ - Word Games</h4>
+<p>Mobile game</p>
+</div>
+</article>
+<article class="small-card reveal archive-card">
+<img alt="" loading="lazy" src="assets/mobile-12.svg" title="Illustrative genre artwork"/>
+<div class="small-card-copy">
+<h4>WordCross Champ</h4>
+<p>Mobile game</p>
+</div>
+</article>
+<article class="small-card reveal archive-card">
+<img alt="" loading="lazy" src="assets/mobile-13.svg" title="Illustrative genre artwork"/>
+<div class="small-card-copy">
+<h4>Carrom - Play Carrom Board Pool Game</h4>
+<p>Mobile game</p>
+</div>
+</article>
+<article class="small-card reveal archive-card">
+<img alt="" loading="lazy" src="assets/mobile-14.svg" title="Illustrative genre artwork"/>
+<div class="small-card-copy">
+<h4>8 Ball Pool Real Money</h4>
+<p>Mobile game</p>
+</div>
+</article>
+</div>
+</section>
+<section class="shell section" id="about">
+<header class="section-head reveal">
+<span class="index">03 / About</span>
+<h2>A bit about me.</h2>
+</header>
+<div class="about-grid reveal">
+<div class="about-copy">
+<p>What I enjoy most about game development is turning an idea into something people can actually play. I started working professionally with Unity in 2016 and have spent the years since building games across multiple genres, platforms and team setups.</p>
+<p>I’m most comfortable at the point where technical problem-solving meets game feel: gameplay logic, cross-platform integration, multiplayer features, custom tools and performance work. I also bring experience from content-production workflows like gameplay capture, trailer support and promotional media creation inside Unity.</p>
+<p>That mix gives me a practical perspective: I care about clean implementation, but also about how the end result plays, performs and gets presented.</p>
+</div>
+<div class="skills">
+<div class="skill"><h3>Gameplay engineering</h3><p>Unity 6, C#, OOP, SOLID, design patterns, ScriptableObjects, gameplay programming and core systems.</p></div>
+<div class="skill"><h3>Networking</h3><p>Photon PUN 2, Photon Fusion research, matchmaking, synchronization and multiplayer feature work.</p></div>
+<div class="skill"><h3>Platforms</h3><p>Steam, Nintendo Switch, Android, iOS, SteamVR, Meta Quest, WebGL and cross-platform release support.</p></div>
+<div class="skill"><h3>Performance</h3><p>Profiling, memory optimisation, rendering optimisation, object pooling and gameplay performance tuning.</p></div>
+<div class="skill"><h3>Tools &amp; workflows</h3><p>Custom editor scripting, Unity Recorder, Cinemachine, Timeline, URP, Rewired and gameplay capture pipelines.</p></div>
+<div class="skill"><h3>Services &amp; production</h3><p>Git, Perforce, Jira, PlayFab, Firebase, Unity IAP, ad SDKs, Agile/Scrum and cross-team collaboration.</p></div>
+</div>
+</div>
+</section>
+<section class="shell section" id="experience">
+<header class="section-head reveal">
+<span class="index">04 / Career</span>
+<h2>Experience.</h2>
+<p>Concise role summaries based on my resume and the work I handled at each studio.</p>
+</header>
+<div class="jobs reveal">
+<div class="job"><time>Sep 2025 – Aug 2026</time><div><h3>Beast Burst Entertainment</h3><div class="job-role">Unity Developer · Remote</div><p>Gameplay integration, custom Unity tools, debugging, URP-based visual polish and in-engine capture workflows for Scars of Honor.</p></div></div>
+<div class="job"><time>Nov 2022 – Sep 2025</time><div><h3>Genie Gaming</h3><div class="job-role">Unity 3D Developer · Remote</div><p>Cross-platform development for Kart Life, VR Kart 360, Pirates Ludo and Delivery Hero’s across PC, Nintendo Switch, VR and mobile.</p></div></div>
+<div class="job"><time>Sep 2020 – Nov 2022</time><div><h3>AppyHigh</h3><div class="job-role">Unity 3D Developer</div><p>Hypercasual mobile prototypes, gameplay balancing, feature iteration, asset integration and debugging for Android and iOS projects.</p></div></div>
+<div class="job"><time>Apr 2019 – Sep 2020</time><div><h3>Miracle Studios</h3><div class="job-role">Unity 3D Developer</div><p>Game updates, debugging, feature deployments, team collaboration and support for junior developers and live project delivery.</p></div></div>
+<div class="job"><time>Oct 2017 – Feb 2019</time><div><h3>VG Minds / Kidzooly</h3><div class="job-role">Unity 3D Developer</div><p>Educational mobile app development, gameplay balancing, bug fixing, task prioritisation and delivery under tight timelines.</p></div></div>
+<div class="job"><time>Sep 2016 – Sep 2017</time><div><h3>Motosoft</h3><div class="job-role">Unity 3D Developer</div><p>Prototype development in C#, early gameplay balancing and support for mobile game concepts.</p></div></div>
+</div>
+</section>
+<section class="shell section contact" id="contact">
+<span class="index">05 / Contact</span>
+<h2>Let’s talk.</h2>
+<p>I’m open to full-time opportunities and freelance projects. If you need a Unity developer who can contribute across gameplay, networking, tools and production workflows, feel free to get in touch.</p>
+<div class="contact-actions">
+<a class="primary" href="mailto:vinay.inbox01@gmail.com">Email me ↗</a>
+<a class="link-btn" href="https://www.linkedin.com/in/baddka/" rel="noopener noreferrer" target="_blank">LinkedIn ↗</a>
+<a class="link-btn" href="https://github.com/baddka" rel="noopener noreferrer" target="_blank">GitHub ↗</a>
+</div>
+</section>
+<footer class="shell footer">
+<span>© 2026 Vinay Kumar · Commercial game artwork belongs to the respective rights holders.</span>
+<a href="#top">Back to top ↑</a>
+</footer>
+</main>
+<dialog aria-label="Project details" class="dialog" id="project-dialog">
+<div class="dialog-card">
+<button aria-label="Close project details" class="dialog-close" type="button">Close ×</button>
+<div id="dialog-content"></div>
+</div>
+</dialog>
+<script>
+const PROJECTS = [{"id": "scars", "index": "01 / 05", "studio": "Beast Burst Entertainment", "platform": "PC", "title": "Scars of Honor", "tag": "Gameplay / Capture Workflows", "art": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4253010/2c606816edb55983ecc15bae35a721a88a22a489/header.jpg?t=1786082993", "summary": "At Beast Burst Entertainment, I worked on gameplay-side integration, custom Unity tooling and capture workflows used for polished promotional content.", "description": "At Beast Burst, I worked on reusable gameplay components, custom editor tools and in-engine capture workflows for promotional content.", "contribs": ["Reusable Unity/C# gameplay components", "Gameplay integration, debugging and issue resolution", "Custom editor tools for internal workflows", "Cinemachine, Timeline and Unity Recorder capture setups", "URP lighting, post-processing and camera polish", "Gameplay footage, screenshots and promotional assets"], "links": [["Steam", "https://store.steampowered.com/app/4253010/Scars_of_Honor/", "steam"], ["Official site", "https://www.scarsofhonor.com/", "web"], ["Watch trailer", "https://www.youtube.com/watch?v=QQ4QkAT0Yrc", "youtube"]], "embed_type": "youtube", "embed": "QQ4QkAT0Yrc", "media_note": "Official YouTube gameplay showcase"}, {"id": "kart-life", "index": "02 / 05", "studio": "Genie Gaming", "platform": "PC / Nintendo Switch", "title": "Kart Life", "tag": "Gameplay / Networking", "art": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2492910/header.jpg?t=1705926037", "summary": "Kart Life was one of my major projects at Genie Gaming. I worked on multiplayer features, controller support, the Nintendo Switch version and gameplay progression across platforms.", "description": "My work on Kart Life covered multiplayer features, Rewired controller support, Nintendo Switch integration, progression and cross-platform performance.", "contribs": ["Unity gameplay and Photon multiplayer features", "Rewired controller input and support", "Nintendo Switch platform integration", "Local saves, progression and leaderboards", "Cross-platform debugging and stability", "Profiling and performance optimization"], "links": [["Steam", "https://store.steampowered.com/app/2492910/Kart_Life/", "steam"], ["Nintendo Switch", "https://www.nintendo.com/us/store/products/kart-life-switch/", "switch"], ["Watch trailer", "https://store.steampowered.com/app/2492910/Kart_Life/", "video"]], "embed_type": "video", "embed": "https://video.fastly.steamstatic.com/store_trailers/2492910/585638/1c73ea5c068dd729a13bb544494cb30044056668/1750924659/microtrailer.mp4", "poster": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2492910/header.jpg?t=1705926037", "media_note": "Official Steam trailer preview"}, {"id": "vr-kart-360", "index": "03 / 05", "studio": "Genie Gaming", "platform": "SteamVR / Meta Quest", "title": "VR Kart 360", "tag": "VR / OpenXR", "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3034870/header.jpg?t=1721800866", "summary": "I worked on adapting the kart racing experience for VR, including first-person camera work and the transition towards OpenXR.", "description": "I helped adapt the kart racing experience for VR, working on first-person camera behavior and the migration toward OpenXR.", "contribs": ["VR gameplay adaptation", "Migration toward OpenXR", "First-person VR driving camera", "Platform testing and release support", "Gameplay iteration and issue resolution"], "links": [["Steam", "https://store.steampowered.com/app/3034870/VR_Kart_360/", "steam"], ["Watch gameplay", "https://www.youtube.com/watch?v=L5OeXtQAyDo", "youtube"]], "embed_type": "youtube", "embed": "L5OeXtQAyDo", "media_note": "Third-party gameplay footage · Meta Quest Central"}, {"id": "pirates-ludo", "index": "04 / 05", "studio": "Genie Gaming", "platform": "PC", "title": "Pirates Ludo: Kanhoji’s Island", "tag": "3D Board Game / Multiplayer", "art": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2761640/header.jpg?t=1742623903", "summary": "I contributed to the Unity development of this pirate-themed 3D multiplayer board game at Genie Gaming.", "description": "I contributed to the Unity implementation of this pirate-themed 3D multiplayer board game, supporting gameplay flow and release development.", "contribs": ["Unity gameplay implementation", "Multiplayer features and game flow", "Gameplay interactions and UI integration", "Bug fixing, iteration and release support"], "links": [["Steam", "https://store.steampowered.com/app/2761640/Pirates_Ludo_Kanhojis_Island/", "steam"], ["Watch trailer", "https://store.steampowered.com/app/2761640/Pirates_Ludo_Kanhojis_Island/", "video"]], "embed_type": "video", "embed": "https://video.fastly.steamstatic.com/store_trailers/2761640/672949/44555d32e444903dc49df14afee9bbc194271700/1750897745/microtrailer.mp4", "poster": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2761640/header.jpg?t=1742623903", "media_note": "Official Steam trailer preview"}, {"id": "delivery-heros", "index": "05 / 05", "studio": "Genie Gaming", "platform": "PC", "title": "Delivery Hero’s", "tag": "Simulation / Multiplayer R&D", "art": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3862870/346ba1ca1575163be509f7c292ea280718be1913/header.jpg?t=1778319008", "summary": "I worked on this open-world food delivery game at Genie Gaming and also explored Photon Fusion as part of multiplayer research.", "description": "I contributed to the Unity development of this open-world food delivery game and researched Photon Fusion for multiplayer features.", "contribs": ["Unity gameplay development", "Delivery gameplay loop support", "Photon Fusion multiplayer research", "Feature iteration, debugging and implementation"], "links": [["Steam", "https://store.steampowered.com/app/3862870/Delivery_Heros/", "steam"], ["Watch trailer", "https://store.steampowered.com/app/3862870/Delivery_Heros/", "video"]], "embed_type": "video", "embed": "https://video.fastly.steamstatic.com/store_trailers/3862870/247341552/30ff0b68035e1c24d4a21fbeb9b78e729680bf48/1751798672/microtrailer.mp4", "poster": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3862870/346ba1ca1575163be509f7c292ea280718be1913/header.jpg?t=1778319008", "media_note": "Official Steam trailer preview"}];
+const root = document.documentElement;
+const themeBtn = document.getElementById('theme');
+const palette = document.getElementById('palette');
+const shuffle = document.getElementById('shuffle');
+const paletteNames = ['blue','teal','violet','copper','rose'];
+palette.value = root.dataset.palette;
+function refreshThemeLabel() {
+  document.querySelector('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--bg').trim();
+  themeBtn.textContent = root.dataset.theme === 'dark' ? 'Light mode' : 'Dark mode';
+  themeBtn.setAttribute('aria-label', 'Switch to ' + (root.dataset.theme === 'dark' ? 'light' : 'dark') + ' mode');
+}
+function applyPalette(name) {
+  root.dataset.palette = name;
+  palette.value = name;
+  try { localStorage.setItem('vk-palette-last', name); } catch {}
+  refreshThemeLabel();
+}
+palette.addEventListener('change', () => applyPalette(palette.value));
+shuffle.addEventListener('click', () => {
+  const options = paletteNames.filter(p => p !== root.dataset.palette);
+  applyPalette(options[Math.floor(Math.random() * options.length)]);
+});
+themeBtn.addEventListener('click', () => {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('vk-theme', root.dataset.theme); } catch {}
+  refreshThemeLabel();
+});
+refreshThemeLabel();
+
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+if (!reduced.matches && 'IntersectionObserver' in window) {
+  document.body.classList.add('motion');
+  const revealAll=()=>document.querySelectorAll('.reveal').forEach(e=>e.classList.add('seen'));
+  reduced.addEventListener?.('change',e=>{if(e.matches)revealAll()});
+  const observer = new IntersectionObserver(entries => entries.forEach((entry) => {
+    if (entry.isIntersecting) { entry.target.classList.add('seen'); observer.unobserve(entry.target); }
+  }), { threshold: .08 });
+  document.querySelectorAll('.reveal').forEach((el, i) => { el.style.setProperty('--delay', ((i % 4) * 40) + 'ms'); observer.observe(el); });
+}
+
+const navLinks = [...document.querySelectorAll('.nav-links a')];
+function onScroll() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  document.querySelector('.progress').style.width = (max > 0 ? (scrollY / max * 100) : 0) + '%';
+  let current = navLinks[0];
+  for (const link of navLinks) {
+    const section = document.querySelector(link.getAttribute('href'));
+    if (section && section.getBoundingClientRect().top <= 120) current = link;
+  }
+  navLinks.forEach(link => link.classList.toggle('active', link === current));
+}
+addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+if (matchMedia('(hover:hover) and (pointer:fine)').matches && !reduced.matches) {
+  document.querySelectorAll('[data-tilt]').forEach((el) => {
+    el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--rx', ((.5 - (e.clientY - r.top) / r.height) * 5) + 'deg');
+      el.style.setProperty('--ry', ((((e.clientX - r.left) / r.width) - .5) * 6) + 'deg');
+    });
+    el.addEventListener('pointerleave', () => {
+      el.style.setProperty('--rx', '0deg');
+      el.style.setProperty('--ry', '0deg');
+    });
+  });
+}
+
+const dialog = document.getElementById('project-dialog');
+const dialogContent = document.getElementById('dialog-content');
+let opener = null;
+function iconLetters(kind) {
+ const paths={steam:'<circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="16" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="15" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 14l4-4M6 14L2 12" stroke="currentColor" stroke-width="2" fill="none"/>',switch:'<rect x="3" y="3" width="7" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="3" width="8" height="18" rx="3" fill="currentColor"/><circle cx="6.5" cy="8" r="1.5" fill="currentColor"/><circle cx="17" cy="15" r="1.5" fill="#17202b"/>',youtube:'<rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 8l6 4-6 4z" fill="#17202b"/>',video:'<path d="M8 4l13 8-13 8z" fill="currentColor"/>',web:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c-6 6-6 12 0 18M12 3c6 6 6 12 0 18" stroke="currentColor" fill="none" stroke-width="1.5"/>'};
+ return `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">${paths[kind]||paths.web}</svg>`;
+}
+function linkButtons(links) {
+  return links.map(([label, url, kind]) => `
+    <a class="pill" href="${url}" target="_blank" rel="noopener noreferrer">
+      <span class="pill-icon">${iconLetters(kind)}</span>
+      <span>${label}</span>
+    </a>`).join('');
+}
+function mediaBlock(project) {
+  if (project.embed_type === 'youtube') {
+    return `<div class="media-frame"><iframe src="https://www.youtube-nocookie.com/embed/${project.embed}?rel=0" title="${project.title} video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>`;
+  }
+  return `<div class="media-frame"><video controls playsinline preload="none" poster="${project.poster || project.art}" src="${project.embed}"></video></div>`;
+}
+function renderProject(project) {
+  return `
+    <div class="modal-top">
+      <img class="modal-bg" src="${project.art}" alt="" onerror="this.hidden=true">
+      <div class="modal-head">
+        <div class="project-meta">${project.studio} <span>·</span> ${project.platform}</div>
+        <h2>${project.title}</h2>
+        <div class="pill-row">${linkButtons(project.links)}</div>
+        <p style="margin-top:18px">${project.description}</p>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-grid">
+        <section class="modal-section">
+          <h3>My contributions</h3>
+          <ul class="contrib-list">${project.contribs.map(item => `<li>${item}</li>`).join('')}</ul>
+        </section>
+        <section class="modal-section">
+          <h3>Gameplay footage</h3>
+          ${mediaBlock(project)}
+          <p class="media-note">${project.media_note}</p>
+        </section>
+      </div>
+    </div>`;
+}
+function openProject(id, sourceEl) {
+  const project = PROJECTS.find(p => p.id === id);
+  if (!project) return;
+  opener = sourceEl || null;
+  dialogContent.innerHTML = renderProject(project);
+  dialog.showModal();
+  document.body.classList.add('modal-open');
+  dialog.scrollTop=0;
+  dialog.querySelector('.dialog-close').focus({preventScroll:true});
+}
+document.querySelectorAll('.open-project').forEach(card => {
+  card.addEventListener('click', () => openProject(card.dataset.project, card));
+  card.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openProject(card.dataset.project, card); }
+  });
+});
+dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', (e) => {
+  const rect = dialog.getBoundingClientRect();
+  if (e.target === dialog && (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom)) dialog.close();
+});
+dialog.addEventListener('close', () => { dialogContent.innerHTML = ''; document.body.classList.remove('modal-open'); opener?.focus?.(); });
+</script>
+</body>
+</html>
